@@ -1,8 +1,9 @@
 
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Github, Mail, Linkedin } from "lucide-react";
+import { Github, Mail, Linkedin, Instagram } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { SparklesCore } from "../components/ui/SparklesCore";
 import {
   Carousel,
   CarouselContent,
@@ -10,6 +11,23 @@ import {
   CarouselNext,
   CarouselPrevious
 } from "@/components/ui/carousel";
+import HomeAnimation from "../components/ui/homeanimation";
+import { Button } from "../components/ui/movingborder";
+import { HoverEffect } from "../components/ui/cardhovereffect";
+import { motion, AnimatePresence } from "framer-motion";
+ 
+export function MovingBorderDemo() {
+  return (
+    <div>
+      <Button
+        borderRadius="1.75rem"
+        className="bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800"
+      >
+        Borders are cool
+      </Button>
+    </div>
+  );
+}
 
 const Index = () => {
   const [activeExperience, setActiveExperience] = useState("company1");
@@ -62,9 +80,9 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0E182E] text-white">
+    <div className="min-h-screen bg-[#050D1A] text-white">
       {/* Header - Sticky Navigation */}
-      <header className="fixed top-0 w-full bg-[#0E182E] z-50 py-4 px-6 md:px-16">
+      <header className="fixed top-0 w-full bg-[#050D1A] z-50 py-4 px-6 md:px-16">
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <h1 className="text-xl font-bold mr-8">Neha</h1>
@@ -85,66 +103,46 @@ const Index = () => {
             <a href="https://www.linkedin.com/in/neha-cs" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#90FBDB] transition-colors">
               <Linkedin size={20} />
             </a>
+            <a href="https://www.instagram.com/neha._.z/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#90FBDB] transition-colors">
+              <Instagram size={20} />
+            </a>
           </div>
         </div>
       </header>
 
       {/* Home Section */}
-      <section ref={sectionRefs.home} className="min-h-screen pt-24 px-6 md:px-16 flex flex-col justify-center items-center">
+      <section ref={sectionRefs.home} className="min-h-screen pt-24 px-6 md:px-16 mb:8 flex flex-col justify-center items-center">
         <div className="text-center max-w-2xl">
-          {/* Animated Tree SVG */}
-          <div className="mb-8 w-32 h-32 mx-auto">
-            <svg viewBox="0 0 100 100" className="w-full h-full text-[#90FBDB]">
-              <g style={{
-                animation: "bounceAnimation 4s ease-in-out infinite",
-              }}>
-                {/* Left Eye */}
-                <g style={{animation: "happyBlinkAnimation 5s ease-in-out infinite"}}>
-                  <circle cx="35" cy="45" r="15" fill="currentColor" opacity="0.9" />
-                  <circle cx="35" cy="45" r="7" fill="#0E182E" />
-                  <circle cx="32" cy="42" r="3" fill="white" opacity="0.8" />
-                </g>
-                
-                {/* Right Eye */}
-                <g style={{animation: "happyBlinkAnimation 5s ease-in-out infinite 0.2s"}}>
-                  <circle cx="65" cy="45" r="15" fill="currentColor" opacity="0.9" />
-                  <circle cx="65" cy="45" r="7" fill="#0E182E" />
-                  <circle cx="62" cy="42" r="3" fill="white" opacity="0.8" />
-                </g>
-                
-                {/* Happy Smile */}
-                <path 
-                  d="M30 65 Q50 85 70 65" 
-                  stroke="currentColor" 
-                  strokeWidth="3" 
-                  fill="none" 
-                  strokeLinecap="round"
-                  style={{animation: "pulseAnimation 3s ease-in-out infinite"}}
-                />
-                
-                {/* Sparkles */}
-                <circle cx="25" cy="35" r="2" fill="white" opacity="0.7" style={{animation: "twinkleAnimation 2s ease-in-out infinite"}} />
-                <circle cx="75" cy="35" r="2" fill="white" opacity="0.7" style={{animation: "twinkleAnimation 2s ease-in-out infinite 0.5s"}} />
-                <circle cx="50" cy="25" r="2" fill="white" opacity="0.7" style={{animation: "twinkleAnimation 2s ease-in-out infinite 1s"}} />
-              </g>
-            </svg>
+          <div className="w-full flex justify-center">
+            <HomeAnimation />
           </div>
+
           <h2 className="text-4xl md:text-6xl font-bold mb-2">
             <span className="text-white">Hi, </span>
             <span className="text-white"> I'm </span>
             <span className="text-[#90FBDB]">Neha Sharma</span>
             <span className="text-[#90FBDB] animate-pulse">.</span>
           </h2>
-          <p className="text-white/60 text-3xl mt-2 mb-8">Crafting ideas into code.</p>
-          <p className="text-white/60 text-xl max-w-8xl mx-auto mb-8">
-            I am a computer science major and an aspiring software developer passionate about crafting accessible, pixel-perfect user interfaces that blend thoughtful design with robust engineering. My favorite work lies at the intersection of design and development, creating experiences that are built for performance and usability.
-          </p>
+          <p className="text-white/60 text-2xl mb-2 text-center">Developer, designer, problem solver.</p>
+          
+          {/* Glowing Blue Line with Stronger Center Glow */}
+          <div className="relative w-full flex justify-center -mt-1 mb-8">
+            {/* Outer glow */}
+            <div className="absolute w-[80%] h-px bg-gradient-to-r from-transparent via-blue-600 to-transparent blur-md opacity-100"></div>
+
+            {/* Core bright line */}
+            <div className="w-[80%] h-px bg-gradient-to-r from-transparent via-blue-600 to-transparent"></div>
+          </div>
+          <p className="text-white/60 text-xl max-w-8xl mx-auto mb-8">I am a software developer passionate about crafting accessible, pixel-perfect user interfaces that blend thoughtful design with robust engineering.</p>
+
+
+
 
           <a 
             href="mailto:example@email.com"
             className="inline-flex items-center px-6 py-3 border border-[#90FBDB] text-[#90FBDB] hover:bg-[#90FBDB]/10 transition-colors rounded"
           >
-            <Mail size={20} className="mr-2" /> Let's Talk
+            <Mail size={20} className="mr-2" /> Let's Collaborate
           </a>
         </div>
       </section>
@@ -162,35 +160,97 @@ const Index = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="flex-1">
               <p className="text-white/60 text-lg mb-6">
-                I am currently a <span className="text-[#90FBDB]">Junior</span> at <span className="text-[#90FBDB]">George Mason University</span>, majoring in <span className="text-[#90FBDB]">Computer Science</span> and an aspiring <span className="text-[#90FBDB]">Software Engineer </span>.I have worked as an IT Support Analyst at GMU. and am currently involved in technical initiatives on campus. I am focused on software development and building user-centered, data-driven solutions.
+                I am currently a <span className="text-[#90FBDB]">Junior</span> at <span className="text-[#90FBDB]">George Mason University</span>, majoring in <span className="text-[#90FBDB]">Computer Science</span> and an aspiring <span className="text-[#90FBDB]">Software Developer</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability. I am currently involved in technical initiatives on campus. I am focused on software development and building user-centered, data-driven solutions.
               </p>
 
               <p className="text-white/60 text-lg mb-4">Here are some technologies I have been working with:</p>
-              <div className="grid grid-cols-2 gap-2 mb-6">
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">Typescript</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">Python</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">React.js</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">Java</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">Javascript</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="text-[#90FBDB] mr-2">▹</span>
-                  <span className="text-white/60 text-base">C#</span>
-                </div>
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Python</span>
+                </Button>
+                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Java</span>
+                </Button>
+                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">C++</span>
+                </Button>
+                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">React.js</span>
+                </Button>
+                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Node.js</span>
+                </Button>
+                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Express.js</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Typescript</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Javascript</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Tailwind CSS</span>
+                </Button>
               </div>
 
               <p className="text-white/60 text-lg">
@@ -270,6 +330,7 @@ const Index = () => {
 
           {/* Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          
             {projects.map((project, index) => (
               <Card key={index} className="bg-[#1A1F2C] border-none hover:shadow-lg transition-shadow p-8">
                 <div className="flex items-start mb-4">
