@@ -15,7 +15,8 @@ import HomeAnimation from "../components/ui/homeanimation";
 import { Button } from "../components/ui/movingborder";
 import { HoverEffect } from "../components/ui/cardhovereffect";
 import { motion, AnimatePresence } from "framer-motion";
- 
+import { PinContainer } from "../components/ui/3dpin";
+
 export function MovingBorderDemo() {
   return (
     <div>
@@ -45,6 +46,17 @@ const Index = () => {
   // Sample data
   const experiences = {
     company1: {
+      role: "Web Developer Intern",
+      company: "Rise Consultancy ",
+      period: "MAY 2025 - Present",
+      highlights: [
+        "Developed responsive and dynamic web pages using HTML, CSS, JavaScript, and React.js, enhancing user experience across multiple client projects.",
+        "Collaborated with cross-functional teams to implement new features, fix bugs, and optimize web performance—achieving a 30% improvement in load times.",
+        "Integrated third-party APIs and utilized Git for version control, ensuring seamless functionality and efficient code management across the project lifecycle.",
+        "Successfully delivered a full-featured web module ahead of schedule, earning recognition for clean code, modern UI/UX design, and proactive problem-solving."
+      ]
+    },
+    company2: {
       role: "Information Technology Services Support Analyst",
       company: "George Mason University - IT Services ",
       period: "APR 2023 - DEC 2024",
@@ -111,7 +123,7 @@ const Index = () => {
       </header>
 
       {/* Home Section */}
-      <section ref={sectionRefs.home} className="min-h-screen pt-24 px-6 md:px-16 mb:8 flex flex-col justify-center items-center">
+      <section ref={sectionRefs.home} className="min-h-screen pt-8 px-6 md:px-16 mb:8 flex flex-col justify-center items-center">
         <div className="text-center max-w-2xl">
           <div className="w-full flex justify-center">
             <HomeAnimation />
@@ -135,9 +147,6 @@ const Index = () => {
           </div>
           <p className="text-white/60 text-xl max-w-8xl mx-auto mb-8">I am a software developer passionate about crafting accessible, pixel-perfect user interfaces that blend thoughtful design with robust engineering.</p>
 
-
-
-
           <a 
             href="mailto:example@email.com"
             className="inline-flex items-center px-6 py-3 border border-[#90FBDB] text-[#90FBDB] hover:bg-[#90FBDB]/10 transition-colors rounded"
@@ -160,7 +169,7 @@ const Index = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="flex-1">
               <p className="text-white/60 text-lg mb-6">
-                I am currently a <span className="text-[#90FBDB]">Junior</span> at <span className="text-[#90FBDB]">George Mason University</span>, majoring in <span className="text-[#90FBDB]">Computer Science</span> and an aspiring <span className="text-[#90FBDB]">Software Developer</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability. I am currently involved in technical initiatives on campus. I am focused on software development and building user-centered, data-driven solutions.
+                I am currently a <span className="text-[#90FBDB]">Junior</span> at <span className="text-[#90FBDB]">George Mason University</span>, majoring in <span className="text-[#90FBDB]">Computer Science</span> and an aspiring <span className="text-[#90FBDB]">Software Developer</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability.  I am focused on software development and building user-centered, data-driven solutions.
               </p>
 
               <p className="text-white/60 text-lg mb-4">Here are some technologies I have been working with:</p>
@@ -257,11 +266,17 @@ const Index = () => {
                 Outside of work, I like exploring new ideas across design, culture, and technology. I also enjoy watching comedy shows and anime series.
               </p>
             </div>
-            <img 
-              src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" 
-              alt="Neha" 
-              className="w-64 h-80 object-cover rounded"
-            />
+            <PinContainer
+              title="Neha"
+              href="#" // You can change this to any link you want, or remove it
+              className="w-64 h-80"
+            >
+              <img 
+                src="/images/neha-photo.jpeg" 
+                alt="Neha" 
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </PinContainer>
           </div>
         </div>
       </section>
@@ -278,15 +293,15 @@ const Index = () => {
 
           <div className="flex flex-col md:flex-row gap-8">
             {/* Company Tabs */}
-            <div className="md:w-48">
+            <div className="md:w-48 flex-shrink-0">
               <div className="flex flex-row md:flex-col">
                 {Object.entries(experiences).map(([key, exp]) => (
                   <button
                     key={key}
-                    className={`py-2 px-4 text-left border-b-2 md:border-l-2 md:border-b-0 border-white/20 transition-colors ${
+                    className={`py-3 px-4 text-left border-b-2 md:border-l-2 md:border-b-0 border-white/20 transition-all duration-300 ease-in-out relative ${
                       activeExperience === key 
-                        ? "text-[#90FBDB] border-[#90FBDB]" 
-                        : "text-white/60 hover:text-white/80 hover:border-white/40"
+                        ? "text-[#90FBDB] border-[#90FBDB] bg-[#90FBDB]/5" 
+                        : "text-white/60 hover:text-white/80 hover:border-white/40 hover:bg-white/5"
                     }`}
                     onClick={() => setActiveExperience(key)}
                   >
@@ -297,22 +312,56 @@ const Index = () => {
             </div>
 
             {/* Experience Content */}
-            <div className="flex-1 min-h-[300px]">
-              <h3 className="text-xl font-bold">
-                {experiences[activeExperience as keyof typeof experiences].role}
-                <span className="text-[#90FBDB]"> @ {experiences[activeExperience as keyof typeof experiences].company}</span>
-              </h3>
-              <p className="text-white/60 text-base mt-1 mb-4">
-                {experiences[activeExperience as keyof typeof experiences].period}
-              </p>
-              <ul>
-                {experiences[activeExperience as keyof typeof experiences].highlights.map((highlight, idx) => (
-                  <li key={idx} className="flex mb-3">
-                    <span className="text-[#90FBDB] mr-2 mt-1">▹</span>
-                    <p className="text-white/60 text-base">{highlight}</p>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex-1 min-h-[400px] md:min-h-[350px] relative">
+              <motion.div
+                key={activeExperience}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              >
+                <motion.h3 
+                  className="text-xl font-bold"
+                  initial={{ y: 10, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.1, duration: 0.3 }}
+                >
+                  {experiences[activeExperience as keyof typeof experiences].role}
+                  <span className="text-[#90FBDB]"> @ {experiences[activeExperience as keyof typeof experiences].company}</span>
+                </motion.h3>
+                
+                <motion.p 
+                  className="text-white/60 text-base mt-1 mb-4"
+                  initial={{ y: 10, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.15, duration: 0.3 }}
+                >
+                  {experiences[activeExperience as keyof typeof experiences].period}
+                </motion.p>
+                
+                <motion.ul
+                  initial={{ y: 15, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.2, duration: 0.3 }}
+                >
+                  {experiences[activeExperience as keyof typeof experiences].highlights.map((highlight, idx) => (
+                    <motion.li 
+                      key={idx} 
+                      className="flex mb-3"
+                      initial={{ x: -20, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ 
+                        delay: 0.25 + (idx * 0.1), 
+                        duration: 0.3,
+                        ease: "easeOut"
+                      }}
+                    >
+                      <span className="text-[#90FBDB] mr-2 mt-1 flex-shrink-0">▹</span>
+                      <p className="text-white/60 text-base">{highlight}</p>
+                    </motion.li>
+                  ))}
+                </motion.ul>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -330,9 +379,8 @@ const Index = () => {
 
           {/* Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          
             {projects.map((project, index) => (
-              <Card key={index} className="bg-[#1A1F2C] border-none hover:shadow-lg transition-shadow p-8">
+              <Card key={index} className="bg-[#1A1F2C] border border-transparent hover:border-[#FFFFFF] hover:shadow-[0_0_10px_#90FBDB] hover:scale-105 transition-transform duration-300 p-10 relative z-20">
                 <div className="flex items-start mb-4">
                   <div className="text-[#90FBDB] mr-4">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
