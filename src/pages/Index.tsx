@@ -1,7 +1,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Github, Mail, Linkedin, Instagram } from "lucide-react";
+import { Github, Mail, Linkedin, Instagram, FileText, Download } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { SparklesCore } from "../components/ui/SparklesCore";
 import {
@@ -105,7 +105,15 @@ const Index = () => {
               <button onClick={() => scrollToSection("projects")} className="text-white/70 hover:text-[#90FBDB] transition-colors">Projects</button>
             </nav>
           </div>
-          <div className="flex space-x-4">
+          <div className="flex items-center space-x-4">
+            <a
+              href="/Neha-Sharma-Resume.pdf"
+              download="Neha-Sharma-Resume.pdf"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 border border-[#90FBDB] text-[#90FBDB] text-sm rounded hover:bg-[#90FBDB]/10 transition-colors"
+            >
+              <FileText size={16} />
+              <span className="hidden sm:inline">Resume</span>
+            </a>
             <a href="nehasharmacc@outlook.com" className="text-white/70 hover:text-[#90FBDB] transition-colors">
               <Mail size={20} />
             </a>
@@ -147,12 +155,22 @@ const Index = () => {
           </div>
           <p className="text-white/60 text-xl max-w-8xl mx-auto mb-8">I am a software developer passionate about crafting accessible, pixel-perfect user interfaces that blend thoughtful design with robust engineering.</p>
 
-          <a 
-            href="mailto:example@email.com"
-            className="inline-flex items-center px-6 py-3 border border-[#90FBDB] text-[#90FBDB] hover:bg-[#90FBDB]/10 transition-colors rounded"
-          >
-            <Mail size={20} className="mr-2" /> Let's Collaborate
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a 
+              href="mailto:example@email.com"
+              className="inline-flex items-center px-6 py-3 border border-[#90FBDB] text-[#90FBDB] hover:bg-[#90FBDB]/10 transition-colors rounded"
+            >
+              <Mail size={20} className="mr-2" /> Let's Collaborate
+            </a>
+
+            <a
+              href="/Neha-Sharma-Resume.pdf"
+              download="Neha-Sharma-Resume.pdf"
+              className="inline-flex items-center px-6 py-3 bg-[#90FBDB] text-[#050D1A] font-medium hover:bg-[#90FBDB]/85 transition-colors rounded"
+            >
+              <Download size={20} className="mr-2" /> Download Resume
+            </a>
+          </div>
         </div>
       </section>
 
