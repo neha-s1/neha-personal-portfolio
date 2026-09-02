@@ -43,51 +43,51 @@ const Index = () => {
     sectionRefs[sectionId]?.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Sample data
   const experiences = {
     company1: {
-      role: "Web Developer Intern",
-      company: "Rise Consultancy ",
-      period: "MAY 2025 - Present",
+      role: "Software Engineer Intern",
+      company: "Rise Consultancy Edu",
+      period: "MAY 2025 - JAN 2026 · REMOTE",
       highlights: [
-        "Developed responsive and dynamic web pages using HTML, CSS, JavaScript, and React.js, enhancing user experience across multiple client projects.",
-        "Collaborated with cross-functional teams to implement new features, fix bugs, and optimize web performance—achieving a 30% improvement in load times.",
-        "Integrated third-party APIs and utilized Git for version control, ensuring seamless functionality and efficient code management across the project lifecycle.",
-        "Successfully delivered a full-featured web module ahead of schedule, earning recognition for clean code, modern UI/UX design, and proactive problem-solving."
+        "Developed and deployed responsive web applications in React.js, JavaScript, HTML, and CSS, partnering with design and backend engineers to scope and ship sprint-based feature releases.",
+        "Cut page load times by 30% by profiling application logs and system metrics to isolate bottlenecks, then optimized frontend render paths and backend request handling.",
+        "Delivered a complete web module end to end, from scoping through deployment, and authored the API contracts and architecture documentation the team used to extend it.",
+        "Integrated and maintained REST API connections across services using Git branching and pull request workflows, sustaining 99%+ uptime throughout the engagement.",
+        "Analyzed large SQL and Excel datasets to inform data infrastructure decisions and surface usage patterns that guided feature prioritization."
       ]
     },
     company2: {
-      role: "Information Technology Services Support Analyst",
-      company: "George Mason University - IT Services ",
-      period: "APR 2023 - DEC 2024",
+      role: "IT Services Support Analyst",
+      company: "George Mason University",
+      period: "APR 2023 - DEC 2024 · FAIRFAX, VA",
       highlights: [
-        "Achieved an outstanding 96% first-call resolution rate while delivering top-tier technical assistance to staff, faculty, and students, troubleshooting and resolving hardware, software, and network connectivity issues.",
-        "Managed ticket creation, phone calls, live chats, and in-person walk-in support to swiftly address technical issues, escalating complex cases as needed. Communicated and collaborated with cross functional teams to deploy new hardware and software, ensuring smooth operations while documenting support interactions for accurate tracking and resolution.",
-        "Project: Data Analysis for Operational Decisions - Analyzed over 5000 rows of Vonage call data across three months to determine call volume trends during evenings and weekends. Processed and converted non-standard date/time fields for accurate analysis in Excel."
+        "Resolved 96% of technical issues on first contact for staff, faculty, and students across hardware, software, and network problems.",
+        "Logged and triaged tickets from phone, chat, and in-person channels, escalating complex cases to keep resolution times low.",
+        "Data Analysis for Operational Decisions - Analyzed 5,000+ rows of Vonage call data over three months, cleaning non-standard date/time fields to surface evening and weekend volume trends."
       ]
     }
   };
 
-  const projects = [
+  const projects: {
+    title: string;
+    year: string;
+    description: string;
+    technologies: string;
+    github?: string;
+    demo?: string;
+  }[] = [
     {
-      title: "Scalable Cloud-Based Order Management System",
-      description: "A web platform for businesses to monitor inventory, manage orders, and track shipments in real time via an intuitive dashboard.",
-      technologies: "Python, React.js, PostgreSQL, Golang, Redis, Docker, Kubernetes",
+      title: "Hourglass",
+      year: "2026",
+      description: "A deterministic simulation testing framework in Python with zero runtime dependencies, using a custom coroutine scheduler, virtual clock, and seeded fault injection to make concurrency bugs in distributed systems reproducible from a single integer seed. Its linearizability checker (Wing-Gong search with state memoization and per-key decomposition) validated 200,000 operations with zero false positives, and surfaced two data-loss defects in a quorum-replicated key-value store — cutting violations from 372 of 2,000 randomized runs to zero.",
+      technologies: "Python, Coroutines, Distributed Systems, Linearizability, Fault Injection, GitHub Actions",
+      github: "https://github.com/neha-s1/hourglass",
     },
     {
-      title: "AI-Powered Resume Analyzer",
-      description: "A web app that analyzes resumes using NLP to provide feedback on tone, keywords, and job-fit score, with downloadable improvements.",
-      technologies: "Python, FastAPI, React.js, OpenAI API, AWS S3, PostgreSQL, OAuth 2.0",
-    },
-    {
-      title: "Real-Time Chat App with File Sharing",
-      description: "A secure chat app with instant messaging, file sharing, offline delivery, and AES encryption for real-time collaboration.",
-      technologies: "Node.js, Express, Socket.IO, React.js, MongoDB, Redis, AES Encryption, Cloudinary",
-    },
-    {
-      title: "Expense Tracker System",
-      description: "A full-stack web app for managing personal finances with real-time expense tracking, interactive reports, and secure user authentication.",
-      technologies: "Python, Flask, React.js, PostgreSQL, Chart.js, Matplotlib, bcrypt, JWT",
+      title: "Collaborative Note-Taking & Task Management App",
+      year: "2025",
+      description: "A real-time collaboration tool in the spirit of Notion and Trello, built with Node.js, Socket.io, and React. Integrates the Google Drive API for file storage and Redis for caching live updates, with offline-first capability backed by IndexedDB.",
+      technologies: "Node.js, Socket.io, React, Google Drive API, Redis, IndexedDB",
     }
   ];
 
@@ -114,7 +114,7 @@ const Index = () => {
               <FileText size={16} />
               <span className="hidden sm:inline">Resume</span>
             </a>
-            <a href="nehasharmacc@outlook.com" className="text-white/70 hover:text-[#90FBDB] transition-colors">
+            <a href="mailto:neha.sharma.ns1@outlook.com" className="text-white/70 hover:text-[#90FBDB] transition-colors">
               <Mail size={20} />
             </a>
             <a href="https://github.com/neha-s1" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-[#90FBDB] transition-colors">
@@ -157,7 +157,7 @@ const Index = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a 
-              href="mailto:example@email.com"
+              href="mailto:neha.sharma.ns1@outlook.com"
               className="inline-flex items-center px-6 py-3 border border-[#90FBDB] text-[#90FBDB] hover:bg-[#90FBDB]/10 transition-colors rounded"
             >
               <Mail size={20} className="mr-2" /> Let's Collaborate
@@ -187,7 +187,7 @@ const Index = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="flex-1">
               <p className="text-white/60 text-lg mb-6">
-                I am currently a <span className="text-[#90FBDB]">Junior</span> at <span className="text-[#90FBDB]">George Mason University</span>, majoring in <span className="text-[#90FBDB]">Computer Science</span> and an aspiring <span className="text-[#90FBDB]">Software Developer</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability.  I am focused on software development and building user-centered, data-driven solutions.
+                I am currently a <span className="text-[#90FBDB]">Senior</span> at <span className="text-[#90FBDB]">George Mason University</span>, completing my <span className="text-[#90FBDB]">B.S. in Computer Science</span> in <span className="text-[#90FBDB]">December 2026</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability.  I am focused on software development and building user-centered, data-driven solutions.
               </p>
 
               <p className="text-white/60 text-lg mb-4">Here are some technologies I have been working with:</p>
@@ -201,7 +201,6 @@ const Index = () => {
                 >
                   <span className="text-white/80">Python</span>
                 </Button>
-                
                 <Button
                   borderRadius="1rem"
                   className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
@@ -211,7 +210,6 @@ const Index = () => {
                 >
                   <span className="text-white/80">Java</span>
                 </Button>
-                
                 <Button
                   borderRadius="1rem"
                   className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
@@ -219,9 +217,8 @@ const Index = () => {
                   borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
                   duration={4000}
                 >
-                  <span className="text-white/80">C++</span>
+                  <span className="text-white/80">TypeScript</span>
                 </Button>
-                
                 <Button
                   borderRadius="1rem"
                   className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
@@ -229,9 +226,44 @@ const Index = () => {
                   borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
                   duration={4000}
                 >
-                  <span className="text-white/80">React.js</span>
+                  <span className="text-white/80">JavaScript</span>
                 </Button>
-                
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">Go</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">C/C++</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">SQL</span>
+                </Button>
+                <Button
+                  borderRadius="1rem"
+                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
+                  containerClassName="h-10 w-28"
+                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
+                  duration={4000}
+                >
+                  <span className="text-white/80">React</span>
+                </Button>
                 <Button
                   borderRadius="1rem"
                   className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
@@ -241,7 +273,6 @@ const Index = () => {
                 >
                   <span className="text-white/80">Node.js</span>
                 </Button>
-                
                 <Button
                   borderRadius="1rem"
                   className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
@@ -249,7 +280,7 @@ const Index = () => {
                   borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
                   duration={4000}
                 >
-                  <span className="text-white/80">Express.js</span>
+                  <span className="text-white/80">FastAPI</span>
                 </Button>
                 <Button
                   borderRadius="1rem"
@@ -258,7 +289,7 @@ const Index = () => {
                   borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
                   duration={4000}
                 >
-                  <span className="text-white/80">Typescript</span>
+                  <span className="text-white/80">AWS</span>
                 </Button>
                 <Button
                   borderRadius="1rem"
@@ -267,16 +298,7 @@ const Index = () => {
                   borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
                   duration={4000}
                 >
-                  <span className="text-white/80">Javascript</span>
-                </Button>
-                <Button
-                  borderRadius="1rem"
-                  className="bg-[#050D1A] border-[#90FBDB]/20 h-10 w-28 text-sm"
-                  containerClassName="h-10 w-28"
-                  borderClassName="bg-[radial-gradient(#90FBDB_40%,transparent_60%)]"
-                  duration={4000}
-                >
-                  <span className="text-white/80">Tailwind CSS</span>
+                  <span className="text-white/80">Docker</span>
                 </Button>
               </div>
 
@@ -405,7 +427,10 @@ const Index = () => {
                       <path d="M22 11V17C22 21 21 22 17 22H7C3 22 2 21 2 17V7C2 3 3 2 7 2H8.5C10 2 10.33 2.44 10.9 3.2L12.4 5.2C12.78 5.7 13 6 14 6H17C21 6 22 7 22 11Z" stroke="currentColor" strokeWidth="1.5" strokeMiterlimit="10"/>
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-[#90FBDB]">{project.title}</h3>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-[#90FBDB]">{project.title}</h3>
+                    <p className="text-white/40 text-xs mt-1">{project.year}</p>
+                  </div>
                 </div>
                 
                 <p className="text-white/60 text-base mb-4">{project.description}</p>
