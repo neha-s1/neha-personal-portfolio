@@ -19,7 +19,6 @@ import HomeAnimation from "../components/ui/homeanimation";
 import { Button } from "../components/ui/movingborder";
 import ThemeToggle from "../components/ui/theme-toggle";
 import { motion } from "framer-motion";
-import { PinContainer } from "../components/ui/3dpin";
 
 const Index = () => {
   const [activeExperience, setActiveExperience] = useState("company1");
@@ -263,17 +262,24 @@ const Index = () => {
                 Outside of work, I like exploring new ideas across design, culture, and technology. I also enjoy watching comedy shows and anime series.
               </p>
             </div>
-            <PinContainer
-              title="Neha"
-              href="#" // You can change this to any link you want, or remove it
-              className="w-64 h-80"
-            >
-              <img
-                src="/images/neha-photo.jpeg"
-                alt="Neha"
-                className="w-full h-full object-cover rounded-xl"
+            {/* Portrait: an offset accent frame that settles into place on hover. */}
+            <div className="group relative w-64 h-80 shrink-0 mx-auto md:mx-0">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-xl border border-brand/70 translate-x-3 translate-y-3 transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-0 motion-safe:group-hover:translate-y-0"
               />
-            </PinContainer>
+              <div className="relative h-full w-full overflow-hidden rounded-xl ring-1 ring-ink/10 transition-shadow duration-500 group-hover:shadow-[0_0_30px_rgb(var(--brand)/0.35)]">
+                <img
+                  src="/images/neha-photo.jpeg"
+                  alt="Neha Sharma"
+                  width={632}
+                  height={790}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
