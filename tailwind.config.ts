@@ -19,6 +19,10 @@ export default {
 		},
 		extend: {
 			colors: {
+				page: 'rgb(var(--page) / <alpha-value>)',
+				ink: 'rgb(var(--ink) / <alpha-value>)',
+				brand: 'rgb(var(--brand) / <alpha-value>)',
+				surface: 'rgb(var(--surface) / <alpha-value>)',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
