@@ -29,6 +29,7 @@
     --page: 240 245 250;
     --ink: 7 19 36;
     --brand: 7 112 94;
+    --iris: 109 93 214;
     --surface: 255 255 255;
 
     --background: 0 0% 100%;
@@ -83,6 +84,7 @@
     --page: 5 13 26;
     --ink: 255 255 255;
     --brand: 144 251 219;
+    --iris: 167 150 255;
     --surface: 26 31 44;
 
     --background: 222.2 84% 4.9%;
@@ -129,6 +131,91 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  /* Teal-to-iris text that drifts slowly, used for the name in the hero. */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--brand)) 0%,
+      rgb(var(--iris)) 35%,
+      rgb(var(--brand)) 70%,
+      rgb(var(--iris)) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-drift 9s ease-in-out infinite alternate;
+  }
+
+  /* Card glow that follows the cursor; JS sets --spot-x / --spot-y. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(var(--brand) / 0.55),
+      rgb(var(--iris) / 0.35) 40%,
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(var(--brand) / 0.07),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes aurora-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, 4vh) scale(1.12); }
+}
+
+@keyframes aurora-b {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-5vw, -6vh) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient,
+  .aurora-blob {
+    animation: none !important;
   }
 }
