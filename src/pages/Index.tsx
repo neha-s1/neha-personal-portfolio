@@ -100,6 +100,15 @@ const Index = () => {
   const experiences = {
     company1: {
       role: "Software Engineer Intern",
+      company: "Airstitch",
+      period: "JAN 2026 - MAR 2026 · REMOTE (SF BAY AREA)",
+      highlights: [
+        "Built OAuth 2.0 authentication and authorization flows connecting LLM agents to external apps via Composio and MCP.",
+        "Shipped UI and reviewed pull requests at an AI startup (acquired); debugged auth and REST API edge cases across frontend and backend services, resolving production issues for 300+ users the same day."
+      ]
+    },
+    company2: {
+      role: "Software Engineer Intern",
       company: "Rise Consultancy Edu",
       period: "MAY 2025 - JAN 2026 · REMOTE",
       highlights: [
@@ -110,7 +119,7 @@ const Index = () => {
         "Analyzed large SQL and Excel datasets to inform data infrastructure decisions and surface usage patterns that guided feature prioritization."
       ]
     },
-    company2: {
+    company3: {
       role: "IT Services Support Analyst",
       company: "George Mason University",
       period: "APR 2023 - DEC 2024 · FAIRFAX, VA",
@@ -203,7 +212,7 @@ const Index = () => {
             <span className="text-brand">Neha Sharma</span>
             <span className="text-brand animate-pulse">.</span>
           </h2>
-          <p className="text-ink/60 text-2xl mb-2 text-center">Developer, designer, problem solver.</p>
+          <p className="text-ink/60 text-2xl mb-2 text-center">Software engineer. Systems builder. Problem solver.</p>
 
           {/* Glowing Blue Line with Stronger Center Glow */}
           <div className="relative w-full flex justify-center -mt-1 mb-8">
@@ -213,7 +222,7 @@ const Index = () => {
             {/* Core bright line */}
             <div className="w-[80%] h-px bg-gradient-to-r from-transparent via-blue-600 to-transparent"></div>
           </div>
-          <p className="text-ink/60 text-xl max-w-8xl mx-auto mb-8">I am a software developer passionate about crafting accessible, pixel-perfect user interfaces that blend thoughtful design with robust engineering.</p>
+          <p className="text-ink/60 text-xl max-w-8xl mx-auto mb-8">I build reliable software end to end, from auth flows for LLM agents to deterministic testing tools for distributed systems.</p>
 
           <div className="flex justify-center items-center">
             <a
@@ -239,7 +248,7 @@ const Index = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="flex-1">
               <p className="text-ink/60 text-lg mb-6">
-                I am currently a <span className="text-brand">Senior</span> at <span className="text-brand">George Mason University</span>, completing my <span className="text-brand">B.S. in Computer Science</span> in <span className="text-brand">December 2026</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability.  I am focused on software development and building user-centered, data-driven solutions.
+                I am a <span className="text-brand">Software Engineer</span> and a graduate of <span className="text-brand">George Mason University</span>, where I earned my <span className="text-brand">B.S. in Computer Science</span> in <span className="text-brand">December 2026</span>. I am passionate about the intersection of design and development, creating experiences that are built for performance and usability.  I am focused on software development and building user-centered, data-driven solutions.
               </p>
 
               <p className="text-ink/60 text-lg mb-4">Here are some technologies I have been working with:</p>
@@ -297,7 +306,7 @@ const Index = () => {
           <div className="flex flex-col md:flex-row gap-8">
             {/* Company Tabs */}
             <div className="md:w-48 flex-shrink-0">
-              <div className="flex flex-row md:flex-col">
+              <div className="flex flex-row md:flex-col overflow-x-auto">
                 {Object.entries(experiences).map(([key, exp]) => (
                   <button
                     key={key}
